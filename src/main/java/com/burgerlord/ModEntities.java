@@ -1,0 +1,23 @@
+package com.burgerlord;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public class ModEntities {
+    public static final DeferredRegister<EntityType<?>> ENTITIES =
+            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, BurgerLordMod.MODID);
+
+    public static final RegistryObject<EntityType<BurgerLordEntity>> BURGER_LORD = ENTITIES.register("burger_lord",
+            () -> EntityType.Builder.of(BurgerLordEntity::new, MobCategory.MONSTER)
+                    .sized(1.0f, 2.6f)
+                    .fireImmune()
+                    .clientTrackingRange(10)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE,
+                            Identifier.fromNamespaceAndPath(BurgerLordMod.MODID, "burger_lord"))));
+}

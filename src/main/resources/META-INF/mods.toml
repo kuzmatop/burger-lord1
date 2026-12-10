@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[61,)"
+license="MIT"
+
+[[mods]]
+modId="burgerlord"
+version="1.1.0"
+displayName="Burger Lord"
+authors="you"
+description='''Босс "Повелитель бургеров" живёт в деревнях: две стадии, свои способности, перерождение и легендарный бургер.'''
+
+[[dependencies.burgerlord]]
+modId="forge"
+mandatory=true
+versionRange="[61,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.burgerlord]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.21.11,1.22)"
+ordering="NONE"
+side="BOTH"
