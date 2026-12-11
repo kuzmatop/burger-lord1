@@ -47,7 +47,6 @@ public class VillageEvents {
         BurgerLordEntity boss = ModEntities.BURGER_LORD.get().create(level, EntitySpawnReason.EVENT);
         if (boss == null) return;
         boss.snapTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, 0.0f, 0.0f);
-        boss.restrictTo(spawnPos, 40);
         level.addFreshEntity(boss);
         player.addTag(tag);
 
