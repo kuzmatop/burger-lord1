@@ -1,9 +1,9 @@
 {
-  "entity.burgerlord.burger_lord": "Повелитель бургеров",
+  "entity.burgerlord.burger_lord": "Артемка",
   "item.burgerlord.burger": "Бургер Повелителя",
   "item.burgerlord.burger.lore1": "Тот самый бургер сильнейшего босса.",
   "item.burgerlord.burger.lore2": "+1000 здоровья",
   "item.burgerlord.burger.lore3": "Сила II",
-  "item.burgerlord.burger_lord_spawn_egg": "Яйцо призыва: Повелитель бургеров",
-  "message.burgerlord.village_enter": "Вы ощущаете запах жареного... Вы вошли во владения Повелителя бургеров!"
+  "item.burgerlord.burger_lord_spawn_egg": "Яйцо призыва: Артемка",
+  "message.burgerlord.village_enter": "Вы ощущаете запах жареного... Вы вошли во владения Артемки!"
 }

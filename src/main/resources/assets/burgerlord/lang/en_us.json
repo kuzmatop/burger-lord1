@@ -1,9 +1,9 @@
 {
-  "entity.burgerlord.burger_lord": "Burger Lord",
+  "entity.burgerlord.burger_lord": "Artemka",
   "item.burgerlord.burger": "Burger of the Lord",
   "item.burgerlord.burger.lore1": "The very burger of the mightiest boss.",
   "item.burgerlord.burger.lore2": "+1000 health",
   "item.burgerlord.burger.lore3": "Strength II",
-  "item.burgerlord.burger_lord_spawn_egg": "Burger Lord Spawn Egg",
-  "message.burgerlord.village_enter": "You smell something frying... You have entered the Burger Lord's domain!"
+  "item.burgerlord.burger_lord_spawn_egg": "Artemka Spawn Egg",
+  "message.burgerlord.village_enter": "You smell something frying... You have entered the Artemka's domain!"
 }
