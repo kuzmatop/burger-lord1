@@ -93,7 +93,7 @@ public class BurgerLordEntity extends Monster {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.1, true));
+        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.25, true));
         this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.6));
         this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 16.0f));
         this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
@@ -186,6 +186,25 @@ public class BurgerLordEntity extends Monster {
         }
     }
 
+    /**
+     * Таймер перерождения должен идти здесь, а не в customServerAiStep():
+     * пока босс "immobile", ванильный ИИ (и customServerAiStep) вообще не вызывается,
+     * из-за чего раньше он навсегда застревал неподвижным и неуязвимым.
+     */
+    @Override
+    public void aiStep() {
+        if (rebirthTicks > 0 && this.level() instanceof ServerLevel level) {
+            rebirthTicks--;
+            if (tickCount % 3 == 0) {
+                level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, getX(), getY() + 1.3, getZ(), 10, 0.5, 1.0, 0.5, 0.35);
+            }
+            if (rebirthTicks == 0) {
+                this.playSound(SoundEvents.RAVAGER_ROAR, 1.5f, 0.7f);
+            }
+        }
+        super.aiStep();
+    }
+
     @Override
     protected boolean isImmobile() {
         return super.isImmobile() || rebirthTicks > 0;
@@ -196,14 +215,8 @@ public class BurgerLordEntity extends Monster {
         super.customServerAiStep(level);
         bossEvent.setProgress(Math.max(0.0f, this.getHealth() / this.getMaxHealth()));
 
-        // --- перерождение: стоим, сыпем частицы ---
-        if (rebirthTicks > 0) {
-            rebirthTicks--;
-            if (tickCount % 3 == 0) {
-                level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, getX(), getY() + 1.3, getZ(), 10, 0.5, 1.0, 0.5, 0.35);
-            }
-            return;
-        }
+        // во время перерождения (rebirthTicks) ничего не делаем; таймер идёт в aiStep()
+        if (rebirthTicks > 0) return;
 
         // --- реплика при низком здоровье ---
         if (getStage() >= 2 && !lowHpSaid && getHealth() < getMaxHealth() * 0.25f) {

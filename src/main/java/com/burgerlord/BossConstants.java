@@ -15,8 +15,8 @@ public final class BossConstants {
     // ---- Атака ----
     public static final double STAGE1_ATTACK_DAMAGE = 12.0;
     public static final double STAGE2_ATTACK_DAMAGE = 20.0;
-    public static final double STAGE1_SPEED = 0.30;
-    public static final double STAGE2_SPEED = 0.36;
+    public static final double STAGE1_SPEED = 0.34;
+    public static final double STAGE2_SPEED = 0.42;
 
     /** Каждый N-й удар по игроку = сообщение "gg ez!". */
     public static final int HIT_MESSAGE_EVERY = 5;
@@ -33,7 +33,7 @@ public final class BossConstants {
     public static final double MUSTARD_RADIUS = 9.0;
 
     /** Длительность "перерождения" (босс неуязвим и неподвижен), 20 тиков = 1 сек. */
-    public static final int REBIRTH_TICKS = 80;
+    public static final int REBIRTH_TICKS = 60;
 
     // ---- Спавн в деревне ----
     /** Размер клетки (в блоках), в которой игрок "активирует" одного босса. */
