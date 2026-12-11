@@ -18,13 +18,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
-/**
- * Бургерофон: ПКМ — позвонить Повелителю бургеров.
- * Он может поболтать, прислать доставку еды, натравить котлеток или примчаться лично.
- */
+/** Бургерфон: ПКМ открывает экран с приложениями (еда, такси, звонок Артемке). */
 public class BurgerPhoneItem extends Item {
     private static final Map<UUID, Long> LAST_CALL = new HashMap<>();
-    private static final long COOLDOWN_TICKS = 400; // 20 секунд
+    private static final long CALL_COOLDOWN_TICKS = 400;
 
     private static final String[] BANTER = {
             "Алло? Артемка у аппарата. Вам с сыром или без?",
@@ -48,25 +45,27 @@ public class BurgerPhoneItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (!(level instanceof ServerLevel serverLevel) || !(player instanceof ServerPlayer sp)) {
-            return InteractionResult.SUCCESS;
+        if (level instanceof ServerLevel && player instanceof ServerPlayer sp) {
+            sp.level().playSound(null, sp.blockPosition(), SoundEvents.VILLAGER_AMBIENT, SoundSource.PLAYERS, 0.8f, 1.6f);
+            PhoneMenu.open(sp, PhoneMenu.Screen.HOME, null);
         }
+        return InteractionResult.SUCCESS;
+    }
 
-        long now = serverLevel.getGameTime();
+    /** Звонок Артемке (кнопка в приложении). */
+    public static void callBoss(ServerPlayer sp, ServerLevel level) {
+        long now = level.getGameTime();
         Long last = LAST_CALL.get(sp.getUUID());
-        if (last != null && now - last < COOLDOWN_TICKS) {
-            sp.displayClientMessage(Component.literal("Бургерофон перезаряжается..."), true);
-            return InteractionResult.FAIL;
+        if (last != null && now - last < CALL_COOLDOWN_TICKS) {
+            sp.displayClientMessage(Component.literal("Линия занята, перезвоните позже..."), true);
+            return;
         }
         LAST_CALL.put(sp.getUUID(), now);
-
-        serverLevel.playSound(null, sp.blockPosition(), SoundEvents.VILLAGER_AMBIENT, SoundSource.PLAYERS, 1.0f, 1.5f);
         sp.displayClientMessage(Component.literal("☎ Гудок... гудок... гудок..."), false);
 
-        // ищем ближайшего босса
         BurgerLordEntity boss = null;
         double best = Double.MAX_VALUE;
-        for (BurgerLordEntity b : serverLevel.getEntitiesOfClass(BurgerLordEntity.class,
+        for (BurgerLordEntity b : level.getEntitiesOfClass(BurgerLordEntity.class,
                 sp.getBoundingBox().inflate(256.0, 128.0, 256.0), e -> e.isAlive())) {
             double d = b.distanceToSqr(sp);
             if (d < best) {
@@ -75,32 +74,25 @@ public class BurgerPhoneItem extends Item {
             }
         }
         if (boss == null) {
-            sp.displayClientMessage(Component.literal(
-                    "☎ Абонент вне зоны действия сети. Откуда-то пахнет жареным..."), false);
-            return InteractionResult.SUCCESS;
+            sp.displayClientMessage(Component.literal("☎ Абонент вне зоны действия сети. Откуда-то пахнет жареным..."), false);
+            return;
         }
-
-        int roll = serverLevel.getRandom().nextInt(100);
+        int roll = level.getRandom().nextInt(100);
         if (roll < 40) {
-            // болтовня
-            sp.displayClientMessage(say(BANTER[serverLevel.getRandom().nextInt(BANTER.length)]), false);
+            sp.displayClientMessage(say(BANTER[level.getRandom().nextInt(BANTER.length)]), false);
         } else if (roll < 65) {
-            // доставка еды
             sp.displayClientMessage(say("Заказ принят! Курьер-котлетка уже мчится к вам."), false);
             sp.getInventory().placeItemBackInInventory(new ItemStack(Items.COOKED_BEEF, 3));
             sp.getInventory().placeItemBackInInventory(new ItemStack(Items.BREAD, 2));
         } else if (roll < 85) {
-            // гнев: котлетки в бой
             sp.displayClientMessage(say("Ах, это ты! Котлетки, к бою!"), false);
-            BurgerMinionEntity.spawnAround(serverLevel, sp.getX(), sp.getY(), sp.getZ(), 3, sp);
+            BurgerMinionEntity.spawnAround(level, sp.getX(), sp.getY(), sp.getZ(), 3, sp, BossConstants.MINION_CAP_NORMAL);
         } else if (roll < 95) {
-            // примчался лично
             sp.displayClientMessage(say("Я уже бегу к тебе! Жди, булочка!"), false);
             boss.snapTo(sp.getX() + 3.0, sp.getY(), sp.getZ(), boss.getYRot(), 0.0f);
             boss.setTarget(sp);
         } else {
             sp.displayClientMessage(say("Вы ошиблись номером. Здесь только бургеры."), false);
         }
-        return InteractionResult.SUCCESS;
     }
 }

@@ -28,4 +28,18 @@ public class ModEntities {
                     .clientTrackingRange(8)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE,
                             Identifier.fromNamespaceAndPath(BurgerLordMod.MODID, "burger_minion"))));
+
+    public static final RegistryObject<EntityType<CourierEntity>> COURIER = ENTITIES.register("courier",
+            () -> EntityType.Builder.of(CourierEntity::new, MobCategory.MISC)
+                    .sized(0.6f, 1.9f)
+                    .clientTrackingRange(10)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE,
+                            Identifier.fromNamespaceAndPath(BurgerLordMod.MODID, "courier"))));
+
+    public static final RegistryObject<EntityType<TaxiEntity>> TAXI = ENTITIES.register("taxi",
+            () -> EntityType.Builder.of(TaxiEntity::new, MobCategory.MISC)
+                    .sized(1.8f, 1.7f)
+                    .clientTrackingRange(10)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE,
+                            Identifier.fromNamespaceAndPath(BurgerLordMod.MODID, "taxi"))));
 }

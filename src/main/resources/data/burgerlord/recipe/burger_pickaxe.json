@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "burgerlord:burger",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "BBB",
+    " S ",
+    " S "
+  ],
+  "result": {
+    "id": "burgerlord:burger_pickaxe",
+    "count": 1
+  }
+}

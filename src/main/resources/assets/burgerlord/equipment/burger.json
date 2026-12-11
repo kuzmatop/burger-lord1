@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "burgerlord:burger"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "burgerlord:burger"
+      }
+    ]
+  }
+}

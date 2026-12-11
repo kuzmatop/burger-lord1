@@ -48,7 +48,7 @@ public class VillageEvents {
         if (boss == null) return;
         boss.snapTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, 0.0f, 0.0f);
         level.addFreshEntity(boss);
-        BurgerMinionEntity.spawnAround(level, spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, 3, null);
+        BurgerMinionEntity.spawnAround(level, spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, 3, null, BossConstants.MINION_CAP_NORMAL);
         player.addTag(tag);
 
         player.displayClientMessage(Component.translatable("message.burgerlord.village_enter"), true);
