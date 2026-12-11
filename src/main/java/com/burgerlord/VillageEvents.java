@@ -9,20 +9,20 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.event.entity.player.PlayerTickEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
-import net.minecraftforge.fml.common.EventBusSubscriber;
+import net.minecraftforge.fml.common.Mod;
 
 /**
  * Когда игрок заходит в деревню (Верхний мир), рядом строится дом Повелителя
  * и в нём появляется сам босс. Босс видим клиенту (а значит и боссбар) в радиусе трекинга.
  */
-@EventBusSubscriber(modid = BurgerLordMod.MODID)
+@Mod.EventBusSubscriber(modid = BurgerLordMod.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class VillageEvents {
 
     @SubscribeEvent
-    public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+    public static void onPlayerTick(TickEvent.PlayerTickEvent.Post event) {
+        if (!(event.player() instanceof ServerPlayer player)) return;
         if (player.tickCount % 40 != 0) return;
         if (!(player.level() instanceof ServerLevel level)) return;
         if (level.dimension() != Level.OVERWORLD) return;
