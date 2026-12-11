@@ -5,5 +5,7 @@
   "item.burgerlord.burger.lore2": "+1000 health",
   "item.burgerlord.burger.lore3": "Strength II",
   "item.burgerlord.burger_lord_spawn_egg": "Artemka Spawn Egg",
-  "message.burgerlord.village_enter": "You smell something frying... You have entered the Artemka's domain!"
+  "message.burgerlord.village_enter": "You smell something frying... You have entered the Artemka's domain!",
+  "entity.burgerlord.burger_minion": "Patty Minion",
+  "item.burgerlord.burger_phone": "Burger Phone"
 }

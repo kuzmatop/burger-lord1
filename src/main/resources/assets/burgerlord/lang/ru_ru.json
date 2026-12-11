@@ -5,5 +5,7 @@
   "item.burgerlord.burger.lore2": "+1000 здоровья",
   "item.burgerlord.burger.lore3": "Сила II",
   "item.burgerlord.burger_lord_spawn_egg": "Яйцо призыва: Артемка",
-  "message.burgerlord.village_enter": "Вы ощущаете запах жареного... Вы вошли во владения Артемки!"
+  "message.burgerlord.village_enter": "Вы ощущаете запах жареного... Вы вошли во владения Артемки!",
+  "entity.burgerlord.burger_minion": "Котлетка",
+  "item.burgerlord.burger_phone": "Бургерофон"
 }

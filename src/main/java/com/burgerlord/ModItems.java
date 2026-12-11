@@ -37,4 +37,7 @@ public class ModItems {
 
     public static final RegistryObject<Item> SPAWN_EGG = ITEMS.register("burger_lord_spawn_egg",
             () -> new BurgerSpawnEgg(props("burger_lord_spawn_egg")));
+
+    public static final RegistryObject<Item> BURGER_PHONE = ITEMS.register("burger_phone",
+            () -> new BurgerPhoneItem(props("burger_phone").stacksTo(1).rarity(Rarity.UNCOMMON)));
 }

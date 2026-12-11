@@ -20,4 +20,12 @@ public class ModEntities {
                     .clientTrackingRange(10)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE,
                             Identifier.fromNamespaceAndPath(BurgerLordMod.MODID, "burger_lord"))));
+
+    public static final RegistryObject<EntityType<BurgerMinionEntity>> BURGER_MINION = ENTITIES.register("burger_minion",
+            () -> EntityType.Builder.of(BurgerMinionEntity::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.6f)
+                    .fireImmune()
+                    .clientTrackingRange(8)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE,
+                            Identifier.fromNamespaceAndPath(BurgerLordMod.MODID, "burger_minion"))));
 }

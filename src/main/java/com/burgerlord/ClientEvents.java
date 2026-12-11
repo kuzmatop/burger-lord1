@@ -10,5 +10,6 @@ public class ClientEvents {
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.BURGER_LORD.get(), BurgerLordRenderer::new);
+        event.registerEntityRenderer(ModEntities.BURGER_MINION.get(), BurgerMinionRenderer::new);
     }
 }

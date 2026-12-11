@@ -9,5 +9,6 @@ public class CommonEvents {
     @SubscribeEvent
     public static void onAttributes(EntityAttributeCreationEvent event) {
         event.put(ModEntities.BURGER_LORD.get(), BurgerLordEntity.createAttributes().build());
+        event.put(ModEntities.BURGER_MINION.get(), BurgerMinionEntity.createAttributes().build());
     }
 }

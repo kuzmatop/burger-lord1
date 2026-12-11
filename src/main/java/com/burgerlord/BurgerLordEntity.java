@@ -59,6 +59,18 @@ public class BurgerLordEntity extends Monster {
     private int hitCount = 0;
     private boolean greeted = false;
     private boolean lowHpSaid = false;
+    private boolean halfSummoned = false;
+    private int tauntCooldown = 400;
+
+    private static final String[] TAUNTS = {
+            "Ты называешь это ударом? Моя бабушка бьёт сильнее, а она — булочка.",
+            "Без кетчупа ты не воин!",
+            "Я видел котлеты и посильнее тебя... Они были с луком.",
+            "Хочешь добавки? У меня на всех хватит!",
+            "Бегай-бегай, всё равно подрумянишься.",
+            "Сыр на тебя, герой!",
+            "В моём королевстве даже огурцы сильнее тебя."
+    };
 
     // ---- служебные таймеры (не сохраняются) ----
     private int rebirthTicks = 0;
@@ -200,6 +212,8 @@ public class BurgerLordEntity extends Monster {
             }
             if (rebirthTicks == 0) {
                 this.playSound(SoundEvents.RAVAGER_ROAR, 1.5f, 0.7f);
+                broadcast(level, "Котлетки, в атаку! Покажем им, что такое настоящий бургер!");
+                BurgerMinionEntity.spawnAround(level, getX(), getY(), getZ(), 4, getTarget());
             }
         }
         super.aiStep();
@@ -221,12 +235,28 @@ public class BurgerLordEntity extends Monster {
         // --- реплика при низком здоровье ---
         if (getStage() >= 2 && !lowHpSaid && getHealth() < getMaxHealth() * 0.25f) {
             lowHpSaid = true;
-            broadcast(level, "Нет-нет-нет! Только не растопленный сыр!");
+            broadcast(level, "Нет-нет-нет! Только не растопленный сыр! Котлетки, на помощь!");
+            BurgerMinionEntity.spawnAround(level, getX(), getY(), getZ(), 2, getTarget());
+        }
+
+        // --- половина здоровья на первой стадии: зовём свиту ---
+        if (getStage() == 1 && !halfSummoned && getHealth() < getMaxHealth() * 0.5f) {
+            halfSummoned = true;
+            broadcast(level, "Котлетки, ко мне! Королевство в опасности!");
+            BurgerMinionEntity.spawnAround(level, getX(), getY(), getZ(), 3, getTarget());
         }
 
         LivingEntity target = getTarget();
         if (target == null || !target.isAlive()) return;
         double distSqr = this.distanceToSqr(target);
+
+        // --- насмешки ---
+        if (tauntCooldown > 0) {
+            tauntCooldown--;
+        } else {
+            broadcast(level, TAUNTS[this.random.nextInt(TAUNTS.length)]);
+            tauntCooldown = 500 + this.random.nextInt(400);
+        }
 
         // --- топот (обе стадии) ---
         if (stompWindup > 0) {
@@ -363,6 +393,7 @@ public class BurgerLordEntity extends Monster {
         output.putInt("BurgerHits", hitCount);
         output.putBoolean("BurgerGreeted", greeted);
         output.putBoolean("BurgerLowHpSaid", lowHpSaid);
+        output.putBoolean("BurgerHalfSummoned", halfSummoned);
     }
 
     @Override
@@ -372,6 +403,7 @@ public class BurgerLordEntity extends Monster {
         this.hitCount = input.getIntOr("BurgerHits", 0);
         this.greeted = input.getBooleanOr("BurgerGreeted", false);
         this.lowHpSaid = input.getBooleanOr("BurgerLowHpSaid", false);
+        this.halfSummoned = input.getBooleanOr("BurgerHalfSummoned", false);
         applyStageStats();
     }
 }
