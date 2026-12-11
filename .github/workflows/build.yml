@@ -21,9 +21,28 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build
-        run: ./gradlew build --no-daemon --stacktrace
+        run: ./gradlew build --no-daemon
+
+      - name: Inspect Forge API (diagnostics)
+        if: always()
+        run: |
+          echo "##### Forge jars"
+          JARS=$(find . "$HOME/.gradle" -name '*.jar' 2>/dev/null | grep -iE 'forge|eventbus|fmlcore|javafml' | grep -viE 'sources|javadoc' | head -40)
+          echo "$JARS"
+          for j in $JARS; do
+            echo "=== $j"
+            unzip -Z1 "$j" 2>/dev/null | grep -E 'EventBusSubscriber|TickEvent|/Mod\.class|SubscribeEvent' || true
+          done
+          echo "##### javap"
+          for j in $JARS; do
+            for c in $(unzip -Z1 "$j" 2>/dev/null | grep -E 'EventBusSubscriber|TickEvent|/Mod\.class' | sed 's/\.class$//' | tr / . | head -15); do
+              echo "--- $c   ($j)"
+              javap -cp "$j" -public "$c" 2>/dev/null | head -25 || true
+            done
+          done
 
       - name: Upload jar
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: burgerlord-mod
