@@ -17,7 +17,7 @@ import net.minecraftforge.fml.common.Mod;
  * Когда игрок заходит в деревню (Верхний мир), рядом строится дом Повелителя
  * и в нём появляется сам босс. Босс видим клиенту (а значит и боссбар) в радиусе трекинга.
  */
-@Mod.EventBusSubscriber(modid = BurgerLordMod.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@Mod.EventBusSubscriber(modid = BurgerLordMod.MODID, bus = Mod.EventBusSubscriber.Bus.BOTH)
 public class VillageEvents {
 
     @SubscribeEvent

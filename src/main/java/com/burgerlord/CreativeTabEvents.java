@@ -6,7 +6,7 @@ import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /** В Forge 61 это событие идёт по основной (FORGE) шине, а не по шине мода. */
-@Mod.EventBusSubscriber(modid = BurgerLordMod.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@Mod.EventBusSubscriber(modid = BurgerLordMod.MODID, bus = Mod.EventBusSubscriber.Bus.BOTH)
 public class CreativeTabEvents {
     @SubscribeEvent
     public static void onCreativeTabs(BuildCreativeModeTabContentsEvent event) {
