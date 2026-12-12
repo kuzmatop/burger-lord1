@@ -2,7 +2,6 @@ package com.burgerlord;
 
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.util.Mth;
 
 /** Модель клона: при мигрени обе руки на голове, голова покачивается. */
@@ -12,7 +11,7 @@ public class ArtemCloneModel extends HumanoidModel<ArtemCloneRenderState> {
     }
 
     public void setupAnim(ArtemCloneRenderState state) {
-        super.setupAnim((HumanoidRenderState) state);
+        super.setupAnim(state);
         if (state.headache) {
             float sway = Mth.sin((double) (state.ageInTicks * 0.25f)) * 0.08f;
             this.rightArm.xRot = -2.75f;

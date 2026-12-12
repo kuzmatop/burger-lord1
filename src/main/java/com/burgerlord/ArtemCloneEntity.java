@@ -74,7 +74,7 @@ public class ArtemCloneEntity extends PathfinderMob {
 
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(HEADACHE, (Object) false);
+        builder.define(HEADACHE, false);
     }
 
     protected void registerGoals() {
@@ -148,14 +148,14 @@ public class ArtemCloneEntity extends PathfinderMob {
                 this.playSound(SoundEvents.VILLAGER_NO, 1.0f, 0.7f);
             }
             if (this.headacheTicks <= 0) {
-                this.entityData.set(HEADACHE, (Object) false);
+                this.entityData.set(HEADACHE, false);
                 this.calmTicks = 160 + this.random.nextInt(200);
                 if (!this.isAlly() && this.random.nextInt(100) < 45) this.sneezeWindup = 20;
             }
         } else {
             --this.calmTicks;
             if (this.calmTicks <= 0 && this.painFreeTicks <= 0 && this.getTarget() == null) {
-                this.entityData.set(HEADACHE, (Object) true);
+                this.entityData.set(HEADACHE, true);
                 this.headacheTicks = 100 + this.random.nextInt(100);
                 this.getNavigation().stop();
             }
@@ -186,7 +186,7 @@ public class ArtemCloneEntity extends PathfinderMob {
                 this.owner = player.getUUID();
                 this.allyTicks = 12000;
                 this.painFreeTicks = 1200;
-                this.entityData.set(HEADACHE, (Object) false);
+                this.entityData.set(HEADACHE, false);
                 this.setTarget(null);
                 this.setHealth(this.getMaxHealth());
                 level.sendParticles(ParticleTypes.HAPPY_VILLAGER, this.getX(), this.getY() + 1.5, this.getZ(), 20, 0.5, 0.8, 0.5, 0.02);
