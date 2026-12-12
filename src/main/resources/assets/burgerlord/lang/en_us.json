@@ -22,5 +22,13 @@
   "item.burgerlord.burger_chestplate": "Burger Chestplate",
   "item.burgerlord.burger_leggings": "Burger Leggings",
   "item.burgerlord.burger_boots": "Burger Boots",
-  "message.burgerlord.village_enter": "You smell something frying... You have entered Artemka's domain!"
+  "message.burgerlord.village_enter": "You smell something frying... You have entered Artemka's domain!",
+  "entity.burgerlord.artem_clone": "Artem's Clone",
+  "item.burgerlord.artem_clone_spawn_egg": "Artem's Clone Spawn Egg",
+  "item.burgerlord.burger_coin": "Burger Coin",
+  "item.burgerlord.cream_pie": "Cream Pie",
+  "item.burgerlord.headache_pill": "Headache Pill",
+  "item.burgerlord.energy_drink": "Burger-Bull Energy Drink",
+  "item.burgerlord.family_bucket": "Family Bucket",
+  "message.burgerlord.city_rises": "The lights of Burger City appear ahead!"
 }

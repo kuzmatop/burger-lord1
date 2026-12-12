@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:sugar",
+    "minecraft:bone_meal",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "id": "burgerlord:headache_pill",
+    "count": 4
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:sugar",
+    "minecraft:sugar",
+    "minecraft:lapis_lazuli",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "burgerlord:energy_drink",
+    "count": 2
+  }
+}
